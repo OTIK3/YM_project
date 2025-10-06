@@ -1,31 +1,23 @@
 package nominals;
 
+import lombok.AllArgsConstructor;
+import lombok.Generated;
+import lombok.Getter;
+import lombok.Setter;
+
+@AllArgsConstructor
 public abstract class Nominal {
 
+    @Getter
+    @Setter
     private Integer count = 0;
+
+    @Getter
     private Integer nominal = 0;
-
-    public Nominal(Integer count, Integer nominal) {
-        this.count = count;
-        this.nominal = nominal;
-    }
-
-    public Integer getCount() {
-        return count;
-    }
 
     public void reduceCount() {
         count--;
     }
 
-    public Integer getNominal() {
-        return nominal;
-    }
-
-    public void setCount(Integer count) {
-        this.count = count;
-    }
-
     public abstract Nominal getCopyNominal();
-
 }
